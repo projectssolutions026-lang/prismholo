@@ -1,0 +1,120 @@
+/* PrismHolo visual refinements */
+:root {
+  color-scheme: light;
+  --prism-purple: #4C1D95;
+  --prism-purple-light: #5B21B6;
+  --prism-lilac: #F3E8FF;
+  --prism-black: #0F0F13;
+  --prism-gold: #D4AF37;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  font-weight: 500;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-bold {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(42vw, 34rem);
+  aspect-ratio: 1;
+  right: -12rem;
+  top: 2rem;
+  border: 1px solid rgba(76, 29, 149, 0.09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgba(76, 29, 149, 0.025), 0 0 0 5rem rgba(76, 29, 149, 0.018);
+  pointer-events: none;
+}
+
+.hero-art {
+  box-shadow: 0 24px 60px -34px rgba(15, 15, 19, 0.45);
+}
+
+.service-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(76, 29, 149, 0.14);
+}
+
+.filter-btn.active {
+  background-color: var(--prism-purple);
+  color: #FFFFFF;
+  border-color: var(--prism-purple);
+}
+
+.process-mark {
+  display: inline-block;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: var(--prism-purple);
+}
+
+.process-mark-gold {
+  background: var(--prism-gold);
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(212, 175, 55, 0.9);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .hero-section::before {
+    width: 19rem;
+    right: -13rem;
+    top: 8rem;
+  }
+
+  .hero-art {
+    padding: 1.5rem;
+  }
+
+  #mobile-menu {
+    max-height: calc(100svh - 5rem);
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrismHolo | Digital Marketing, Programmatic SEO & AI Consulting in Kenya</title>
+  <meta name="description" content="PrismHolo is a boutique digital marketing and growth agency in Kenya specializing in Programmatic SEO (pSEO), performance marketing, social media, and AI Consulting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              purple: '#4C1D95',
+              purpleLight: '#5B21B6',
+              purpleSoft: '#F3E8FF',
+              black: '#0F0F13',
+              gold: '#D4AF37',
+              goldHover: '#B8962E',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-brand-black font-medium antialiased selection:bg-brand-purple selection:text-white">
+
+  <!-- Sticky Glass Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-brand-purple flex items-center justify-center text-brand-gold font-bold text-xl shadow-sm group-hover:bg-brand-black transition-colors">P</span>
+        <span class="text-xl font-bold tracking-tight text-brand-black">Prism<span class="text-brand-purple">Holo</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+        <a href="#services" class="hover:text-brand-purple transition-colors">Services</a>
+        <a href="#ai-consulting" class="hover:text-brand-purple transition-colors">AI Consulting</a>
+        <a href="#pseo-hub" class="hover:text-brand-purple transition-colors">pSEO Hub</a>
+        <a href="#approach" class="hover:text-brand-purple transition-colors">Approach</a>
+        <a href="#process" class="hover:text-brand-purple transition-colors">Process</a>
+        <a href="https://instagram.com/prismholo" target="_blank" rel="noopener noreferrer" class="text-brand-purple hover:text-brand-gold transition-colors">Instagram</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#contact" class="px-5 py-2.5 rounded-full bg-brand-purple text-white text-sm font-bold hover:bg-brand-black transition-colors shadow-sm">
+          Book a Call
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg text-brand-black hover:bg-gray-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-6 py-4 space-y-3">
+      <a href="#services" class="block text-sm font-medium text-gray-800 hover:text-brand-purple">Services</a>
+      <a href="#ai-consulting" class="block text-sm font-medium text-gray-800 hover:text-brand-purple">AI Consulting</a>
+      <a href="#pseo-hub" class="block text-sm font-medium text-gray-800 hover:text-brand-purple">pSEO Hub</a>
+      <a href="#approach" class="block text-sm font-medium text-gray-800 hover:text-brand-purple">Approach</a>
+      <a href="#process" class="block text-sm font-medium text-gray-800 hover:text-brand-purple">Process</a>
+      <a href="https://instagram.com/prismholo" target="_blank" rel="noopener noreferrer" class="block text-sm font-medium text-brand-purple">Instagram (@prismholo)</a>
+      <a href="#contact" class="inline-block w-full text-center mt-2 px-5 py-2.5 rounded-full bg-brand-purple text-white text-sm font-bold">Book a Call</a>
+    </div>
+  </header>
+
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative bg-brand-black text-white overflow-hidden">
+      <svg viewBox="0 0 24 24" class="absolute hidden sm:block w-5 h-5 left-[12%] top-24" fill="#D4AF37" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg>
+      <svg viewBox="0 0 24 24" class="absolute hidden sm:block w-7 h-7 right-[10%] top-40" fill="#D4AF37" aria-hidden="true"><path d="M12 0C12.8 7 17 11.2 24 12C17 12.8 12.8 17 12 24C11.2 17 7 12.8 0 12C7 11.2 11.2 7 12 0Z"/></svg>
+      <div class="absolute left-8 top-1/3 hidden xl:block border-l-2 border-brand-gold pl-3 text-[11px] font-bold uppercase tracking-[0.25em] text-gray-300 leading-6">Strategy<br>Content<br>AI</div>
+
+      <div class="relative max-w-5xl mx-auto px-6 pt-20 pb-12 lg:pt-28 text-center">
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
+          We turn digital presence into <span class="text-brand-gold">measurable growth</span> with SEO, content &amp; AI.
+        </h1>
+        <div class="mt-10 flex items-center justify-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-gray-300">
+          <span class="hidden sm:block h-px w-16 bg-brand-gold"></span>
+          Digital growth &times; practical AI
+          <span class="hidden sm:block h-px w-16 bg-brand-gold"></span>
+        </div>
+        <p class="mt-6 text-lg text-gray-300 max-w-xl mx-auto leading-relaxed">
+          PrismHolo partners with ambitious brands to scale organic traffic through programmatic SEO, convert attention on Instagram, and automate operations with practical AI consulting.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="#contact" class="px-7 py-3.5 rounded-full bg-brand-purpleLight text-white font-bold text-sm hover:bg-brand-gold hover:text-brand-black transition-colors">Start Your Growth Plan</a>
+          <a href="#pseo-hub" class="px-7 py-3.5 rounded-full border border-white/60 text-white font-bold text-sm hover:bg-white hover:text-brand-black transition-colors">Explore pSEO Hub</a>
+        </div>
+      </div>
+
+      <img src="assets/hero-prism.jpg" alt="A beam of white light entering a glass prism and splitting into a rainbow" class="block w-full h-[340px] sm:h-[460px] lg:h-[620px] object-cover" style="object-position:50% 56%" />
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-24 bg-brand-purpleSoft">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-brand-purple mb-2">Core Capabilities</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-brand-black">Services built for compound growth</h2>
+          </div>
+          <p class="text-gray-600 max-w-md text-sm">Every pillar is designed to work together—capturing demand from search, social, and automated funnels.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-purple/40 transition-all">
+            <span class="block w-10 h-1 rounded-full bg-brand-gold"></span>
+            <h3 class="mt-3 text-xl font-bold text-brand-black">Programmatic SEO (pSEO)</h3>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">Scalable, high-intent landing pages tailored to Kenyan towns, neighborhoods, and service niches to dominate local search.</p>
+          </div>
+
+          <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-purple/40 transition-all">
+            <span class="block w-10 h-1 rounded-full bg-brand-gold"></span>
+            <h3 class="mt-3 text-xl font-bold text-brand-black">Performance Marketing</h3>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">Data-backed Meta and Google Ads campaigns focused strictly on cost-per-lead, qualified inquiries, and measurable ROI.</p>
+          </div>
+
+          <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-purple/40 transition-all">
+            <span class="block w-10 h-1 rounded-full bg-brand-gold"></span>
+            <h3 class="mt-3 text-xl font-bold text-brand-black">Social Media &amp; Content</h3>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">Scroll-stopping Instagram creative, Reels strategy, and editorial storytelling that turns followers into paying clients.</p>
+          </div>
+
+          <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-purple/40 transition-all">
+            <span class="block w-10 h-1 rounded-full bg-brand-gold"></span>
+            <h3 class="mt-3 text-xl font-bold text-brand-black">AI Consulting &amp; Automation</h3>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">Custom AI workflows, lead-qualification bots, and content systems that reduce manual overhead and accelerate speed-to-lead.</p>
+          </div>
+
+          <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-purple/40 transition-all">
+            <span class="block w-10 h-1 rounded-full bg-brand-gold"></span>
+            <h3 class="mt-3 text-xl font-bold text-brand-black">Web Design &amp; CRO</h3>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">Fast, mobile-first websites engineered to convert visitors into booked consultations and WhatsApp inquiries.</p>
+          </div>
+
+          <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 hover:border-brand-purple/40 transition-all">
+            <span class="block w-10 h-1 rounded-full bg-brand-gold"></span>
+            <h3 class="mt-3 text-xl font-bold text-brand-black">Brand Strategy</h3>
+            <p class="mt-3 text-sm text-gray-600 leading-relaxed">Positioning, visual identity systems, and messaging playbooks that make your business unmistakable in crowded markets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Consulting Spotlight Band (Rich Black) -->
+    <section id="ai-consulting" class="py-24 bg-brand-black text-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-gold mb-4">
+              Featured Service • AI Consulting
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+              Deploy practical AI that actually moves your bottom line.
+            </h2>
+            <p class="mt-6 text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Skip the hype. We audit your existing marketing and sales workflow, identify high-leverage bottlenecks, and implement reliable AI systems—from automated lead triage to scalable content pipelines.
+            </p>
+            <div class="mt-8 grid sm:grid-cols-2 gap-6">
+              <div class="border-l-2 border-brand-gold pl-4">
+                <h4 class="font-bold text-white">AI Readiness Audit</h4>
+                <p class="mt-1 text-sm text-gray-400">A clear roadmap showing where automation saves hours every week.</p>
+              </div>
+              <div class="border-l-2 border-brand-purpleLight pl-4">
+                <h4 class="font-bold text-white">Lead &amp; DM Automation</h4>
+                <p class="mt-1 text-sm text-gray-400">Instant qualification across website forms, email, and Instagram DMs.</p>
+              </div>
+            </div>
+            <div class="mt-10">
+              <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand-gold text-brand-black font-bold text-sm hover:bg-white transition-colors">
+                Book an AI Strategy Session
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-8 space-y-5">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <span class="text-sm font-bold text-brand-gold">AI Consulting Deliverables</span>
+                
+              </div>
+              <ul class="space-y-4 text-sm text-gray-300">
+                <li class="flex items-start gap-3">
+                  <span class="text-brand-gold font-bold">✓</span>
+                  <span>Workflow mapping &amp; custom prompt libraries for your team</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-brand-gold font-bold">✓</span>
+                  <span>Automated reporting dashboards &amp; campaign summaries</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-brand-gold font-bold">✓</span>
+                  <span>Programmatic SEO content briefs &amp; QA guardrails</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-brand-gold font-bold">✓</span>
+                  <span>Staff onboarding so your team owns the tools</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Programmatic SEO (pSEO) Hub -->
+    <section id="pseo-hub" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-purple mb-2">Programmatic SEO Hub</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brand-black">Local search coverage across Kenya</h2>
+          <p class="mt-3 text-gray-600 text-sm sm:text-base">Filter by region below and click any location card to preview how PrismHolo structures high-converting programmatic SEO landing pages.</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div id="pseo-filters" class="flex flex-wrap gap-2 mb-8">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-bold border border-brand-purple bg-brand-purple text-white transition-colors">All Regions</button>
+          <button data-filter="central" class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-gray-200 text-gray-700 hover:border-brand-purple transition-colors">Nairobi &amp; Central</button>
+          <button data-filter="coast" class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-gray-200 text-gray-700 hover:border-brand-purple transition-colors">Coast</button>
+          <button data-filter="rift" class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-gray-200 text-gray-700 hover:border-brand-purple transition-colors">Rift Valley &amp; West</button>
+        </div>
+
+        <!-- Cards Grid populated by JS -->
+        <div id="pseo-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Instagram Banner -->
+    <section class="py-20 bg-brand-purple text-white">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-gold mb-2">Follow The Work</p>
+          <h2 class="text-3xl font-bold">See daily breakdowns on <span class="text-brand-gold">@prismholo</span></h2>
+          <p class="mt-2 text-purple-100 text-sm max-w-xl">Short-form SEO experiments, AI workflow demos, and behind-the-scenes campaign results straight from our studio.</p>
+        </div>
+        <a href="https://instagram.com/prismholo" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-brand-purple font-bold text-sm hover:bg-brand-gold hover:text-brand-black transition-colors shadow-md">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Visit @prismholo
+        </a>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section id="approach" class="py-24 bg-brand-purpleSoft">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-12">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-purple mb-2">Our Approach</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brand-black">How we approach the work</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-white rounded-2xl p-8 border border-gray-100 border-t-4 border-t-brand-purple flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">pSEO + Local Search</span>
+              <h3 class="mt-3 text-xl font-bold text-brand-black">Multi-town search architecture</h3>
+              <p class="mt-3 text-sm text-gray-600 leading-relaxed">One tested page template rolled out across towns and service niches, with unique local content on every page.</p>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-100">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-gold">What we measure</p>
+              <p class="mt-1 text-sm text-gray-600">Impressions, enquiries and cost per lead.</p>
+            </div>
+          </article>
+          <article class="bg-white rounded-2xl p-8 border border-gray-100 border-t-4 border-t-brand-purple flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">AI Consulting</span>
+              <h3 class="mt-3 text-xl font-bold text-brand-black">AI-assisted lead intake</h3>
+              <p class="mt-3 text-sm text-gray-600 leading-relaxed">Manual DM and email triage replaced with a reviewed intake flow, so every enquiry gets a fast, consistent reply.</p>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-100">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-gold">What we measure</p>
+              <p class="mt-1 text-sm text-gray-600">Response time and hours saved each week.</p>
+            </div>
+          </article>
+          <article class="bg-white rounded-2xl p-8 border border-gray-100 border-t-4 border-t-brand-purple flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">Instagram + Paid Social</span>
+              <h3 class="mt-3 text-xl font-bold text-brand-black">Content plus retargeting</h3>
+              <p class="mt-3 text-sm text-gray-600 leading-relaxed">Short-form Instagram content paired with retargeting ads to turn profile visits into bookings.</p>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-100">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-gold">What we measure</p>
+              <p class="mt-1 text-sm text-gray-600">Bookings and return on ad spend.</p>
+            </div>
+          </article>
+        </div>
+        <p class="mt-10 text-sm text-gray-600">Client case studies with verified results will be published here as projects are approved.</p>
+      </div>
+    </section>
+
+    <!-- 4-Step Process Timeline -->
+    <section id="process" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-2xl mb-14">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-purple mb-2">How We Work</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brand-black">A clear, 4-step growth process</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-full bg-brand-purpleSoft text-brand-purple font-bold text-sm items-center justify-center">01</span>
+            <h3 class="mt-4 text-lg font-bold text-brand-black">Audit &amp; Discovery</h3>
+            <p class="mt-2 text-sm text-gray-600">We review your website, search rankings, Instagram funnel, and operational bottlenecks.</p>
+          </div>
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-full bg-brand-purpleSoft text-brand-purple font-bold text-sm items-center justify-center">02</span>
+            <h3 class="mt-4 text-lg font-bold text-brand-black">Architecture &amp; Strategy</h3>
+            <p class="mt-2 text-sm text-gray-600">We map your pSEO keywords, campaign creative, and AI workflow blueprint.</p>
+          </div>
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-full bg-brand-purpleSoft text-brand-purple font-bold text-sm items-center justify-center">03</span>
+            <h3 class="mt-4 text-lg font-bold text-brand-black">Build &amp; Launch</h3>
+            <p class="mt-2 text-sm text-gray-600">We ship fast, clean landing pages, launch ads, and deploy your AI automations.</p>
+          </div>
+          <div>
+            <span class="inline-flex w-10 h-10 rounded-full bg-brand-gold/20 text-brand-black font-bold text-sm items-center justify-center">04</span>
+            <h3 class="mt-4 text-lg font-bold text-brand-black">Optimize &amp; Scale</h3>
+            <p class="mt-2 text-sm text-gray-600">Monthly iteration guided by real conversion data—no vanity metrics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Consultation Form -->
+    <section id="contact" class="py-24 bg-brand-purpleSoft">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-purple mb-2">Let's Talk Growth</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brand-black">Book a free consultation</h2>
+          <p class="mt-3 text-sm text-gray-600">Tell us about your brand and goals. We'll respond within one business day.</p>
+        </div>
+
+        <form id="consultation-form" class="bg-white p-8 sm:p-10 rounded-2xl border border-gray-200 shadow-sm space-y-6">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="block text-xs font-bold text-gray-700 mb-1.5">Full Name</label>
+              <input id="name" name="name" type="text" required placeholder="e.g. Wanjiku Mwangi" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple/40 focus:border-brand-purple" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-bold text-gray-700 mb-1.5">Work Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@company.co.ke" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple/40 focus:border-brand-purple" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="service" class="block text-xs font-bold text-gray-700 mb-1.5">Primary Service</label>
+              <select id="service" name="service" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-purple/40 focus:border-brand-purple">
+                <option value="pSEO">Programmatic SEO (pSEO)</option>
+                <option value="AI Consulting">AI Consulting &amp; Automation</option>
+                <option value="Performance Marketing">Performance Marketing</option>
+                <option value="Social Media">Social Media &amp; Instagram</option>
+                <option value="Full Growth">Full Growth Retainer</option>
+              </select>
+            </div>
+            <div>
+              <label for="website" class="block text-xs font-bold text-gray-700 mb-1.5">Website / Instagram</label>
+              <input id="website" name="website" type="text" placeholder="prismholo.co.ke" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple/40 focus:border-brand-purple" />
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-bold text-gray-700 mb-1.5">Project Details</label>
+            <textarea id="message" name="message" rows="4" required placeholder="What are your top growth goals for the next 90 days?" class="w-full px-4 py-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple/40 focus:border-brand-purple"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-brand-purple text-white font-bold text-sm hover:bg-brand-black transition-colors shadow-sm">
+            Request Consultation
+          </button>
+
+          <p id="form-feedback" class="hidden text-center text-sm font-medium text-brand-purple bg-brand-purpleSoft rounded-lg py-3 px-4"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-black text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">Prism<span class="text-brand-gold">Holo</span></span>
+        <span>• prismholo.co.ke</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#ai-consulting" class="hover:text-white transition-colors">AI Consulting</a>
+        <a href="https://instagram.com/prismholo" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors">Instagram</a>
+      </div>
+      <p>&copy; <span id="year">2026</span> PrismHolo. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- pSEO Preview Modal -->
+  <div id="pseo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-8 shadow-2xl relative">
+      <button id="close-modal" aria-label="Close modal" class="absolute top-5 right-5 text-gray-400 hover:text-brand-black">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span id="modal-region-tag" class="inline-block text-xs font-bold uppercase tracking-wider text-brand-purple bg-brand-purpleSoft px-3 py-1 rounded-full"></span>
+      <h3 id="modal-title" class="mt-4 text-2xl font-bold text-brand-black"></h3>
+      <p id="modal-url" class="mt-1 text-xs text-gray-500"></p>
+      <p id="modal-desc" class="mt-4 text-sm text-gray-600 leading-relaxed"></p>
+      <div class="mt-6 bg-brand-purpleSoft rounded-xl p-4">
+        <p class="text-xs font-bold text-brand-black uppercase tracking-wider mb-2">Target Keywords</p>
+        <p id="modal-keywords" class="text-sm text-gray-700"></p>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="modal-dismiss" class="px-5 py-2.5 rounded-full border border-gray-200 text-sm font-bold text-gray-700 hover:bg-gray-50">Close</button>
+        <a href="#contact" id="modal-cta" class="px-5 py-2.5 rounded-full bg-brand-purple text-white text-sm font-bold hover:bg-brand-black">Build This Page</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
