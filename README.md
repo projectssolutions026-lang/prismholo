@@ -1,23 +1,22 @@
 # PrismHolo Website (`prismholo.co.ke`)
 
-A responsive, multi-file static website for PrismHolo, retaining the existing deep purple, white, rich black, and metallic gold brand palette.
+A responsive static website for PrismHolo, a digital marketing and AI consulting agency.
+
+## Brand system
+- Royal Purple: `#5B21B6`
+- Crisp White: `#FFFFFF`
+- Jet Black: `#111111`
+- Metallic Gold: `#B8860B`
+- Typography: Inter
 
 ## Files
-- `index.html` — Page structure, navigation, hero, services, AI consulting, pSEO hub, approach, process, consultation form, and footer.
-- `styles.css` — Responsive visual refinements, typography, focus states, reduced-motion support, and card interactions.
-- `script.js` — Dynamic copyright year, pSEO region filtering and preview modal, mobile navigation, and consultation form preview feedback.
+- `index.html` — Homepage structure, navigation, hero, service pillars, AI consulting, selected capability examples, pSEO directory preview, Instagram CTA, approach, process, contact form and footer.
+- `styles.css` — Responsive refinements, glass navigation, card states, accessible focus styles and reduced-motion support.
+- `script.js` — pSEO region filtering, accessible preview modal (with Escape key support), mobile navigation auto-close and front-end form feedback.
 
-## Preview locally
-Open `index.html` in a browser, or run:
-
+## Preview
+Open `index.html` in a browser, or run a local server:
 ```bash
 python -m http.server 8000
 ```
-
 Then visit `http://localhost:8000`.
-
-## Before launch
-The consultation form is front-end only. Connect it to an email endpoint, CRM, or form service before publishing if submissions need to reach the PrismHolo team. Verify all service descriptions, response commitments, and location landing pages against current business operations before launch.
-
-## Deployment
-The static site can be deployed to Netlify or uploaded to the hosting provider's public web directory.

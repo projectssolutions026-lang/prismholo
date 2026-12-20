@@ -1,6 +1,9 @@
-// Current year (runs first so later errors cannot block it)
-const yearEl = document.getElementById("year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
+// Keep the copyright year current automatically on every calendar year.
+function updateCopyrightYear() {
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+}
+updateCopyrightYear();
 
 // PrismHolo Interactive Logic
 const pseoLocations = [
@@ -33,7 +36,7 @@ const pseoLocations = [
     region: "coast",
     regionLabel: "Coast",
     slug: "/locations/kilifi-malindi-growth/",
-    desc: "Boutique travel and eco-resort acquisition page combining local SEO with short-form visual content funnels.",
+    desc: "Travel and eco-resort acquisition page combining local SEO with short-form visual content funnels.",
     keywords: "marketing agency Kilifi, resort SEO Malindi, AI automation coastal businesses"
   },
   {
@@ -76,17 +79,19 @@ const modal = document.getElementById("pseo-modal");
 const closeModalBtn = document.getElementById("close-modal");
 const dismissModalBtn = document.getElementById("modal-dismiss");
 const modalCta = document.getElementById("modal-cta");
+let lastFocusedTrigger = null;
 
 function renderLocations(filter = "all") {
+  if (!pseoGrid) return;
   const filtered = filter === "all"
     ? pseoLocations
     : pseoLocations.filter(loc => loc.region === filter);
 
-  pseoGrid.innerHTML = filtered.map((loc, idx) => `
+  pseoGrid.innerHTML = filtered.map(loc => `
     <button type="button" data-city="${loc.city}" class="text-left group bg-brand-purpleSoft/50 hover:bg-white p-6 rounded-2xl border border-gray-200 hover:border-brand-purple transition-all shadow-sm hover:shadow-md">
       <span class="text-[11px] font-bold uppercase tracking-wider text-brand-purple">${loc.regionLabel}</span>
       <h3 class="mt-2 font-bold text-brand-black group-hover:text-brand-purple transition-colors">${loc.city}</h3>
-      <p class="mt-2 text-xs text-gray-500 truncate">${loc.slug}</p>
+      <p class="pseo-slug mt-2 text-xs text-gray-500 truncate">${loc.slug}</p>
       <span class="mt-4 inline-flex items-center text-xs font-bold text-brand-black group-hover:text-brand-gold transition-colors">
         Preview page &rarr;
       </span>
@@ -96,7 +101,8 @@ function renderLocations(filter = "all") {
   pseoGrid.querySelectorAll("button").forEach(btn => {
     btn.addEventListener("click", () => {
       const loc = pseoLocations.find(item => item.city === btn.dataset.city);
-      if (!loc) return;
+      if (!loc || !modal) return;
+      lastFocusedTrigger = btn;
       document.getElementById("modal-region-tag").textContent = loc.regionLabel;
       document.getElementById("modal-title").textContent = loc.city;
       document.getElementById("modal-url").textContent = "prismholo.co.ke" + loc.slug;
@@ -104,6 +110,7 @@ function renderLocations(filter = "all") {
       document.getElementById("modal-keywords").textContent = loc.keywords;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      closeModalBtn?.focus();
     });
   });
 }
@@ -121,44 +128,92 @@ filterButtons.forEach(btn => {
 });
 
 function hideModal() {
+  if (!modal) return;
   modal.classList.add("hidden");
   modal.classList.remove("flex");
+  if (lastFocusedTrigger) {
+    lastFocusedTrigger.focus();
+    lastFocusedTrigger = null;
+  }
 }
 
-closeModalBtn.addEventListener("click", hideModal);
-dismissModalBtn.addEventListener("click", hideModal);
-modalCta.addEventListener("click", hideModal);
-modal.addEventListener("click", (e) => {
+closeModalBtn?.addEventListener("click", hideModal);
+dismissModalBtn?.addEventListener("click", hideModal);
+modalCta?.addEventListener("click", () => {
+  lastFocusedTrigger = null;
+  hideModal();
+});
+modal?.addEventListener("click", (e) => {
   if (e.target === modal) hideModal();
 });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+    hideModal();
+  }
+});
 
-// Mobile Menu Toggle
+// Mobile Menu Toggle + auto-close on link click
 const mobileBtn = document.getElementById("mobile-menu-btn");
 const mobileMenu = document.getElementById("mobile-menu");
-if (mobileBtn && mobileMenu) {
-  mobileBtn.addEventListener("click", () => {
-    const isExpanded = mobileBtn.getAttribute("aria-expanded") === "true";
-    mobileBtn.setAttribute("aria-expanded", String(!isExpanded));
-    mobileMenu.classList.toggle("hidden", isExpanded);
+mobileBtn?.addEventListener("click", () => {
+  const isHidden = mobileMenu?.classList.toggle("hidden");
+  mobileBtn.setAttribute("aria-expanded", String(!isHidden));
+});
+mobileMenu?.querySelectorAll("a[href^='#']").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileMenu.classList.add("hidden");
+    mobileBtn?.setAttribute("aria-expanded", "false");
   });
+});
 
-  mobileMenu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      mobileMenu.classList.add("hidden");
-      mobileBtn.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-// Consultation Form Handling
+// Consultation Form Handling -> WhatsApp
+const WHATSAPP_NUMBER = "254706855633";
 const form = document.getElementById("consultation-form");
 const feedback = document.getElementById("form-feedback");
-if (form && feedback) form.addEventListener("submit", (e) => {
+form?.addEventListener("submit", (e) => {
   e.preventDefault();
-  const name = document.getElementById("name").value.trim();
-  const service = document.getElementById("service").value;
-  feedback.textContent = `Thanks, ${name}. Your ${service} enquiry has been prepared in this page preview. Connect the form to your email or CRM service to receive submissions.`;
-  feedback.classList.remove("hidden");
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const serviceSelect = document.getElementById("service");
+  const businessInput = document.getElementById("business");
+  const messageInput = document.getElementById("message");
+
+  const name = nameInput instanceof HTMLInputElement ? nameInput.value.trim() : "";
+  const email = emailInput instanceof HTMLInputElement ? emailInput.value.trim() : "";
+  const service = serviceSelect instanceof HTMLSelectElement ? serviceSelect.value : "General Inquiry";
+  const business = businessInput instanceof HTMLInputElement ? businessInput.value.trim() : "";
+  const message = messageInput instanceof HTMLTextAreaElement ? messageInput.value.trim() : "";
+
+  const lines = [
+    "Hi PrismHolo! I'd like to book a consultation.",
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    business ? `Business: ${business}` : null,
+    `Service: ${service}`,
+    `Project Details: ${message}`
+  ].filter(Boolean);
+
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+  if (feedback) {
+    feedback.innerHTML = "";
+    feedback.append(`Thanks, ${name}! Opening WhatsApp with your ${service} details. `);
+    const fallbackLink = document.createElement("a");
+    fallbackLink.href = whatsappUrl;
+    fallbackLink.target = "_blank";
+    fallbackLink.rel = "noopener noreferrer";
+    fallbackLink.className = "underline font-bold";
+    fallbackLink.textContent = "Click here if it didn't open";
+    feedback.appendChild(fallbackLink);
+    feedback.classList.remove("hidden");
+  }
+
+  if (!popup) {
+    window.location.href = whatsappUrl;
+  }
+
   form.reset();
 });
 

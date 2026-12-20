@@ -1,60 +1,8 @@
-/* PrismHolo visual refinements */
-:root {
-  color-scheme: light;
-  --prism-purple: #4C1D95;
-  --prism-purple-light: #5B21B6;
-  --prism-lilac: #F3E8FF;
-  --prism-black: #0F0F13;
-  --prism-gold: #D4AF37;
-}
-
-html {
-  scroll-padding-top: 5.5rem;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Inter, sans-serif;
-  font-weight: 500;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-h1, h2, h3, h4, h5, h6,
-.font-bold {
-  font-weight: 700;
-  line-height: 1.2;
-}
-
+/* PrismHolo Custom Styles */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.hero-section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.hero-section::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: min(42vw, 34rem);
-  aspect-ratio: 1;
-  right: -12rem;
-  top: 2rem;
-  border: 1px solid rgba(76, 29, 149, 0.09);
-  border-radius: 50%;
-  box-shadow: 0 0 0 2.5rem rgba(76, 29, 149, 0.025), 0 0 0 5rem rgba(76, 29, 149, 0.018);
-  pointer-events: none;
-}
-
-.hero-art {
-  box-shadow: 0 24px 60px -34px rgba(15, 15, 19, 0.45);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .service-card {
@@ -63,58 +11,66 @@ h1, h2, h3, h4, h5, h6,
 
 .service-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 24px -10px rgba(76, 29, 149, 0.14);
+  box-shadow: 0 12px 24px -10px rgba(91, 33, 182, 0.16);
 }
 
 .filter-btn.active {
-  background-color: var(--prism-purple);
+  background-color: #5B21B6;
   color: #FFFFFF;
-  border-color: var(--prism-purple);
+  border-color: #5B21B6;
 }
 
-.process-mark {
-  display: inline-block;
-  width: 2.5rem;
-  height: 0.25rem;
-  border-radius: 999px;
-  background: var(--prism-purple);
+/* Typography: Inter (400/500/600/700) + JetBrains Mono for pSEO slugs */
+html { scroll-padding-top: 5rem; }
+body { font-weight: 400; }
+h1, h2, h3, h4 { font-weight: 700; }
+h1, h2 { letter-spacing: -0.025em; }
+.pseo-slug {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.kpi-num {
+  font-variant-numeric: tabular-nums;
 }
 
-.process-mark-gold {
-  background: var(--prism-gold);
+/* Direct contact actions: understated by default, illuminated on hover/focus */
+.contact-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 42px;
+  padding: .68rem 1.15rem;
+  border-radius: 9999px;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .005em;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .04);
+  transition: color .22s ease, background .22s ease, border-color .22s ease,
+              box-shadow .22s ease, transform .22s ease;
 }
-
-button, a, input, select, textarea {
-  -webkit-tap-highlight-color: transparent;
+.call-action {
+  color: #8a650d;
+  border: 1px solid rgba(184, 134, 11, .45);
 }
-
-:focus-visible {
-  outline: 3px solid rgba(212, 175, 55, 0.9);
-  outline-offset: 3px;
+.whatsapp-action {
+  color: #168a48;
+  border: 1px solid rgba(37, 211, 102, .42);
 }
-
-@media (max-width: 767px) {
-  .hero-section::before {
-    width: 19rem;
-    right: -13rem;
-    top: 8rem;
-  }
-
-  .hero-art {
-    padding: 1.5rem;
-  }
-
-  #mobile-menu {
-    max-height: calc(100svh - 5rem);
-    overflow-y: auto;
-  }
+.call-action:hover, .call-action:focus-visible {
+  color: #17120a;
+  background: linear-gradient(135deg, #f1cf79, #B8860B);
+  border-color: #e2bd62;
+  box-shadow: 0 0 0 3px rgba(184, 134, 11, .14), 0 0 22px rgba(184, 134, 11, .38);
+  transform: translateY(-1px);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+.whatsapp-action:hover, .whatsapp-action:focus-visible {
+  color: #071b10;
+  background: linear-gradient(135deg, #65e69a, #25D366);
+  border-color: #65e69a;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, .13), 0 0 22px rgba(37, 211, 102, .34);
+  transform: translateY(-1px);
 }
+.contact-action:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .contact-action { transition: none; } }
+@media (max-width: 767px) { .contact-action { width: 100%; } }
