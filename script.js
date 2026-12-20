@@ -91,7 +91,6 @@ function renderLocations(filter = "all") {
     <button type="button" data-city="${loc.city}" class="text-left group bg-brand-purpleSoft/50 hover:bg-white p-6 rounded-2xl border border-gray-200 hover:border-brand-purple transition-all shadow-sm hover:shadow-md">
       <span class="text-[11px] font-bold uppercase tracking-wider text-brand-purple">${loc.regionLabel}</span>
       <h3 class="mt-2 font-bold text-brand-black group-hover:text-brand-purple transition-colors">${loc.city}</h3>
-      <p class="pseo-slug mt-2 text-xs text-gray-500 truncate">${loc.slug}</p>
       <span class="mt-4 inline-flex items-center text-xs font-bold text-brand-black group-hover:text-brand-gold transition-colors">
         Preview page &rarr;
       </span>
@@ -105,7 +104,6 @@ function renderLocations(filter = "all") {
       lastFocusedTrigger = btn;
       document.getElementById("modal-region-tag").textContent = loc.regionLabel;
       document.getElementById("modal-title").textContent = loc.city;
-      document.getElementById("modal-url").textContent = "prismholo.co.ke" + loc.slug;
       document.getElementById("modal-desc").textContent = loc.desc;
       document.getElementById("modal-keywords").textContent = loc.keywords;
       modal.classList.remove("hidden");
@@ -166,54 +164,45 @@ mobileMenu?.querySelectorAll("a[href^='#']").forEach(link => {
   });
 });
 
-// Consultation Form Handling -> WhatsApp
-const WHATSAPP_NUMBER = "254706855633";
+// Consultation Form Handling
 const form = document.getElementById("consultation-form");
 const feedback = document.getElementById("form-feedback");
+const WHATSAPP_NUMBER = "254706855633";
 form?.addEventListener("submit", (e) => {
   e.preventDefault();
-  const nameInput = document.getElementById("name");
-  const emailInput = document.getElementById("email");
+  const val = (id) => {
+    const el = document.getElementById(id);
+    return el && "value" in el ? String(el.value).trim() : "";
+  };
   const serviceSelect = document.getElementById("service");
-  const businessInput = document.getElementById("business");
-  const messageInput = document.getElementById("message");
+  const service = serviceSelect instanceof HTMLSelectElement
+    ? serviceSelect.options[serviceSelect.selectedIndex].text
+    : "your inquiry";
+  const name = val("name");
+  const email = val("email");
+  const business = val("business");
+  const message = val("message");
 
-  const name = nameInput instanceof HTMLInputElement ? nameInput.value.trim() : "";
-  const email = emailInput instanceof HTMLInputElement ? emailInput.value.trim() : "";
-  const service = serviceSelect instanceof HTMLSelectElement ? serviceSelect.value : "General Inquiry";
-  const business = businessInput instanceof HTMLInputElement ? businessInput.value.trim() : "";
-  const message = messageInput instanceof HTMLTextAreaElement ? messageInput.value.trim() : "";
-
-  const lines = [
-    "Hi PrismHolo! I'd like to book a consultation.",
+  const text = [
+    "Hello PrismHolo, I'd like to book a consultation.",
     "",
     `Name: ${name}`,
     `Email: ${email}`,
     business ? `Business: ${business}` : null,
-    `Service: ${service}`,
-    `Project Details: ${message}`
-  ].filter(Boolean);
+    `Primary service: ${service}`,
+    "",
+    `Project details: ${message}`
+  ].filter(line => line !== null).join("\n");
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-  const popup = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  const win = window.open(url, "_blank");
+  if (win) win.opener = null;
+  else window.location.href = url;
 
   if (feedback) {
-    feedback.innerHTML = "";
-    feedback.append(`Thanks, ${name}! Opening WhatsApp with your ${service} details. `);
-    const fallbackLink = document.createElement("a");
-    fallbackLink.href = whatsappUrl;
-    fallbackLink.target = "_blank";
-    fallbackLink.rel = "noopener noreferrer";
-    fallbackLink.className = "underline font-bold";
-    fallbackLink.textContent = "Click here if it didn't open";
-    feedback.appendChild(fallbackLink);
+    feedback.textContent = `Thanks, ${name}! Opening WhatsApp so you can send your ${service} consultation request.`;
     feedback.classList.remove("hidden");
   }
-
-  if (!popup) {
-    window.location.href = whatsappUrl;
-  }
-
   form.reset();
 });
 
